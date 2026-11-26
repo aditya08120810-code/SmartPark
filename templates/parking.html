@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>SmartPark</title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #0c100f;
+    --panel: #141a17;
+    --line: #29342d;
+    --text: #eef2eb;
+    --muted: #a5b0a7;
+    --lime: #d5f984;
+    --green: #b2e9ae;
+    --red: #ffa398;
+}
+
+
+body {
+    min-height: 100vh;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
+
+
+/* ============================= */
+/* INTRO */
+/* ============================= */
+
+#intro{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#07090b;
+
+    transition:
+        opacity .8s ease,
+        visibility .8s ease;
+
+}
+
+
+#intro.hide{
+
+    opacity:0;
+
+    visibility:hidden;
+
+}
+
+
+.intro-content{
+
+    text-align:center;
+
+}
+
+
+.logo-orb{
+
+    width:95px;
+
+    height:95px;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:28px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--lime),
+            var(--green)
+        );
+
+    color:#071008;
+
+    font-size:43px;
+
+    font-weight:900;
+
+    box-shadow:
+        0 0 35px #c8ff3230,
+        0 0 100px #c8ff3218;
+
+    animation:
+        logoPulse 2s infinite;
+
+}
+
+
+@keyframes logoPulse{
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+}
+
+
+.brand{
+
+    margin-top:25px;
+
+    font-size:57px;
+
+    font-weight:900;
+
+    letter-spacing:-4px;
+
+}
+
+
+.brand span{
+
+    color:var(--lime);
+
+}
+
+
+.tagline{
+
+    margin-top:9px;
+
+    color:#657077;
+
+    font-size:10px;
+
+    letter-spacing:4px;
+
+}
+
+
+.loader{
+
+    width:190px;
+
+    height:3px;
+
+    margin:35px auto 0;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    background:#20272b;
+
+}
+
+
+.loader span{
+
+    display:block;
+
+    width:40%;
+
+    height:100%;
+
+    background:var(--lime);
+
+    animation:loading 1.5s infinite;
+
+}
+
+
+@keyframes loading{
+
+    from{
+        transform:translateX(-100%);
+    }
+
+    to{
+        transform:translateX(350%);
+    }
+
+}
+
+
+/* ============================= */
+/* WELCOME */
+/* ============================= */
+
+#welcome{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:90;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #1a291c 0,
+            #07090b 55%
+        );
+
+}
+
+
+.welcome-content{
+
+    max-width:700px;
+
+    padding:30px;
+
+}
+
+
+.welcome-label{
+
+    color:#69757c;
+
+    font-size:10px;
+
+    letter-spacing:5px;
+
+}
+
+
+.welcome-content h1{
+
+    margin-top:17px;
+
+    font-size:64px;
+
+    letter-spacing:-4px;
+
+}
+
+
+.welcome-content h1 span{
+
+    color:var(--lime);
+
+}
+
+
+.welcome-content p{
+
+    color:var(--muted);
+
+    font-size:14px;
+
+    margin-top:12px;
+
+}
+
+
+.welcome-stats{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:50px;
+
+    margin:35px 0;
+
+}
+
+
+.welcome-stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+
+.welcome-stat strong{
+
+    font-size:17px;
+
+}
+
+
+.welcome-stat small{
+
+    color:#657178;
+
+    font-size:8px;
+
+    letter-spacing:2px;
+
+}
+
+
+.start-btn{
+
+    border:none;
+
+    padding:16px 30px;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--lime),
+            var(--green)
+        );
+
+    color:#071008;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 15px 50px #c8ff3218;
+
+    transition:.25s;
+
+}
+
+
+.start-btn:hover{
+
+    transform:
+        translateY(-3px)
+        scale(1.02);
+
+}
+
+
+/* ============================= */
+/* APP */
+/* ============================= */
+
+#app{
+
+    display:none;
+
+    min-height:100vh;
+
+}
+
+
+header {
+    min-height: 64px;
+    padding: 0 max(24px, calc((100% - 1200px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    background: #101512;
+}
+
+
+.logo-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.45px;
+}
+
+
+.logo-text span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--lime);
+    color: #142011;
+    font-weight: 850;
+}
+
+
+.system-status {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+.system-status i {
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+
+.container {
+    width: min(100%, 1248px);
+    margin: auto;
+    padding: 24px 24px 56px;
+}
+
+
+.heading {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 176px;
+    margin-bottom: 16px;
+    padding: 28px 34px;
+    border: 1px solid #394837;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 84% 50%, #32452b 0%, transparent 55%),
+        linear-gradient(116deg, #202f22, #172019 65%);
+}
+
+
+.heading h2 {
+    font-size: clamp(28px, 4.4vw, 49px);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    font-weight: 740;
+}
+
+
+.heading p {
+    max-width: 38ch;
+    margin-top: 10px;
+    color: #c8d4c6;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ============================= */
+/* STAT CARDS */
+/* ============================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+.card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 0.045em;
+}
+
+
+.stat-value {
+    margin-top: 7px;
+    font-size: clamp(24px, 3vw, 34px);
+    font-variant-numeric: tabular-nums;
+    font-weight: 740;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+
+
+.lime{
+
+    color:var(--lime);
+
+}
+
+
+/* ============================= */
+/* OCCUPANCY AND DATA */
+.heading::after {
+    position: absolute;
+    inset: 0 0 0 45%;
+    background: linear-gradient(transparent 95%, #c9e6b51c 95%) 0 0 / 24px 24px,
+                linear-gradient(90deg, transparent 95%, #c9e6b51c 95%) 0 0 / 24px 24px;
+    mask-image: linear-gradient(90deg, transparent, black);
+    pointer-events: none;
+    content: "";
+}
+
+.heading-copy,
+.occupancy {
+    position: relative;
+    z-index: 1;
+}
+
+.occupancy {
+    display: grid;
+    flex: 0 0 auto;
+    justify-items: center;
+    gap: 8px;
+    min-width: 124px;
+    font-size: 12px;
+    color: #dae5d6;
+}
+
+.occupancy-ring {
+    display: grid;
+    width: 95px;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(var(--lime) var(--occupancy, 0%), #54674d 0);
+}
+
+.occupancy-ring strong {
+    display: grid;
+    width: 81px;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: #233122;
+    color: var(--text);
+    font-size: 24px;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    align-items: start;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.workspace > div {
+    min-width: 0;
+}
+
+.data-panel {
+    margin-top: 18px;
+    padding: 0;
+    background: #19231a;
+    border-color: #3e513b;
+}
+
+.data-panel summary {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 20px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.data-panel summary::-webkit-details-marker {
+    display: none;
+}
+
+.data-icon {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    width: 35px;
+    height: 35px;
+    padding-bottom: 8px;
+    border-radius: 9px;
+    background: #31432b;
+}
+
+.data-icon i {
+    width: 3px;
+    height: 8px;
+    border-radius: 1px;
+    background: var(--lime);
+}
+
+.data-icon i:nth-child(2) { height: 13px; }
+.data-icon i:nth-child(3) { height: 18px; }
+
+.data-panel summary::after {
+    flex: 0 0 8px;
+    height: 8px;
+    margin-left: auto;
+    border-right: 2px solid var(--lime);
+    border-bottom: 2px solid var(--lime);
+    transform: rotate(45deg) translate(-2px, -2px);
+    content: "";
+}
+
+.data-panel[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.data-panel summary:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+}
+
+.data-content {
+    padding: 0 20px 20px;
+}
+
+.data-content h3 {
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.data-content p,
+.check-in-result p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ml-values,
+.check-in-values {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.ml-values > div {
+    padding: 12px;
+    border-radius: 10px;
+    background: #101612;
+}
+
+.ml-values dt,
+.check-in-values dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.ml-values dd,
+.check-in-values dd {
+    margin: 4px 0 0;
+    font-size: 21px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.model-results {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.model-results th,
+.model-results td {
+    padding: 9px 8px;
+    border-bottom: 1px solid #354234;
+    text-align: left;
+}
+
+.model-results thead,
+.model-results td {
+    color: #ced9ce;
+}
+
+.model-results td {
+    font-variant-numeric: tabular-nums;
+}
+
+.ml-status:empty {
+    display: none;
+}
+
+.check-in-result {
+    margin-top: 15px;
+    padding: 13px;
+    border: 1px solid #506447;
+    border-radius: 11px;
+    background: #1e2a1d;
+}
+
+.check-in-result h4 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.check-in-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 8px;
+}
+
+.check-in-values dd {
+    font-size: 17px;
+}
+
+/* ============================= */
+/* ACTION AREA */
+/* ============================= */
+
+.actions {
+    display: grid;
+    gap: 14px;
+}
+
+
+.card-title{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+
+}
+
+
+.card-title h3{
+
+    font-size:15px;
+
+}
+
+
+.card-title span{
+
+    color:#68747b;
+
+    font-size:8px;
+
+    letter-spacing:1.5px;
+
+}
+
+
+label{
+
+    display:block;
+
+    margin-bottom:7px;
+
+    color:#849097;
+
+    font-size:10px;
+
+}
+
+
+input,
+select{
+
+    width:100%;
+
+    padding:13px;
+
+    margin-bottom:14px;
+
+    border-radius:10px;
+
+    border:1px solid #293237;
+
+    background:#090c0e;
+
+    color:white;
+
+    outline:none;
+
+}
+
+
+input:focus,
+select:focus{
+
+    border-color:var(--lime);
+
+    box-shadow:
+        0 0 0 3px #c8ff3210;
+
+}
+
+
+button{
+
+    font-family:inherit;
+
+}
+
+
+.action-btn{
+
+    width:100%;
+
+    padding:13px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--lime),
+            var(--green)
+        );
+
+    color:#071008;
+
+    font-size:11px;
+
+    font-weight:900;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+.action-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+
+.exit-btn {
+    border: 1px solid #617064;
+    background: #222d25;
+    color: var(--text);
+}
+
+
+/* ============================= */
+/* SEARCH */
+/* ============================= */
+
+.search {
+    margin-top: 14px;
+}
+
+
+.search-row{
+
+    display:flex;
+
+    gap:9px;
+
+}
+
+
+.search-row input{
+
+    margin:0;
+
+}
+
+
+.search-btn{
+
+    width:110px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--lime);
+
+    color:#071008;
+
+    font-weight:800;
+
+}
+
+
+.search-result{
+
+    display:none;
+
+    margin-top:14px;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    border:1px solid #ffffff0c;
+
+    background:#ffffff05;
+
+}
+
+
+.search-result.show{
+
+    display:block;
+
+}
+
+
+/* ============================= */
+/* PARKING AREA */
+/* ============================= */
+
+.parking {
+    background: #121814;
+}
+
+
+.parking-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+.legend span{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+}
+
+
+.dot{
+
+    width:7px;
+
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--lime);
+
+}
+
+
+.dot.red{
+
+    background:var(--red);
+
+}
+
+
+.slots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+
+.slot {
+    min-width: 0;
+    min-height: 88px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #344636;
+    background: #1b251c;
+    transition: border-color 0.18s;
+}
+
+
+.slot:hover {
+    border-color: #819d66;
+}
+
+
+.slot.busy {
+    background: #312222;
+    border-color: #65413c;
+}
+
+
+.slot-number {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 720;
+    font-variant-numeric: tabular-nums;
+}
+
+
+.slot-status {
+    margin-top: 5px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+
+.slot.busy .slot-status{
+
+    color:var(--red);
+
+}
+
+
+.vehicle-number {
+    margin-top: 4px;
+    color: #d1dbd0;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================= */
+/* TOAST */
+/* ============================= */
+
+.toast{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    z-index:200;
+
+    display:none;
+
+    min-width:250px;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    border:1px solid #ffffff12;
+
+    background:#151b1f;
+
+    box-shadow:
+        0 20px 60px #000b;
+
+    font-size:11px;
+
+}
+
+
+.toast.show{
+
+    display:block;
+
+    animation:
+        toastIn .25s ease;
+
+}
+
+
+.toast strong{
+
+    color:var(--lime);
+
+}
+
+
+@keyframes toastIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+
+/* ============================= */
+/* RECEIPT MODAL */
+/* ============================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:150;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#000b;
+
+    backdrop-filter:blur(10px);
+
+}
+
+
+.modal.show{
+
+    display:flex;
+
+}
+
+
+.receipt{
+
+    width:390px;
+
+    max-width:90%;
+
+    padding:26px;
+
+    border-radius:20px;
+
+    border:1px solid #ffffff14;
+
+    background:#11171a;
+
+    box-shadow:
+        0 30px 100px #000;
+
+}
+
+
+.receipt h3{
+
+    font-size:20px;
+
+}
+
+
+.receipt-line{
+
+    border:0;
+
+    border-top:1px dashed #354047;
+
+    margin:18px 0;
+
+}
+
+
+.receipt-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin:10px 0;
+
+    color:#849097;
+
+    font-size:11px;
+
+}
+
+
+.receipt-row strong{
+
+    color:#f3f5f6;
+
+}
+
+
+.total{
+
+    color:var(--lime) !important;
+
+    font-size:20px;
+
+}
+
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 900px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .stats, .ml-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions { grid-template-columns: minmax(0, 1fr); }
+    .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .heading { padding: 20px; gap: 12px; min-height: 142px; }
+    .heading p { font-size: 13px; }
+    .occupancy { min-width: 70px; font-size: 10px; }
+    .occupancy-ring { width: 64px; }
+    .occupancy-ring strong { width: 54px; font-size: 17px; }
+    .parking-header { align-items: flex-start; gap: 8px; flex-direction: column; }
+    .data-panel summary { padding: 14px; }
+    .data-content { padding: 0 14px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #app *, #app *::before, #app *::after { transition: none; animation: none; }
+}
+
+
+@media(max-width:550px){
+
+    .container{
+
+        padding:25px 15px;
+
+    }
+
+    .heading h2{
+
+        font-size:30px;
+
+    }
+
+    .welcome-content h1{
+
+        font-size:43px;
+
+    }
+
+    .welcome-stats{
+
+        gap:25px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- INTRO SCREEN -->
+<!-- ================================================= -->
+
+<div id="intro">
+
+    <div class="intro-content">
+
+        <div class="logo-orb">
+            P
+        </div>
+
+        <div class="brand">
+            SMART<span>PARK</span>
+        </div>
+
+        <div class="tagline">
+            INTELLIGENT PARKING • MANAGEMENT SYSTEM
+        </div>
+
+        <div class="loader">
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- WELCOME SCREEN -->
+<!-- ================================================= -->
+
+<div id="welcome">
+
+    <div class="welcome-content">
+
+        <div class="welcome-label">
+            WELCOME TO
+        </div>
+
+        <h1>
+            Smart<span>Park</span>
+        </h1>
+
+        <p>
+            Your space. Your vehicle. Your parking.
+        </p>
+
+        <div class="welcome-stats">
+
+            <div class="welcome-stat">
+                <strong>20</strong>
+                <small>SLOTS</small>
+            </div>
+
+            <div class="welcome-stat">
+                <strong>24/7</strong>
+                <small>CONTROL</small>
+            </div>
+
+            <div class="welcome-stat">
+                <strong>LIVE</strong>
+                <small>STATUS</small>
+            </div>
+
+        </div>
+
+        <button
+            class="start-btn"
+            onclick="startApp()"
+        >
+            ENTER SMARTPARK →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- MAIN APP -->
+<!-- ================================================= -->
+
+<div id="app">
+
+
+<header>
+
+    <div class="logo-text">
+        <span aria-hidden="true">P</span> SmartPark
+    </div>
+
+    <div class="system-status">
+        <i></i>
+        Local session
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+<div class="heading">
+    <div class="heading-copy">
+        <h2>Parking Dashboard</h2>
+        <p>Manage check-ins, track open bays and settle parking fees.</p>
+    </div>
+    <div class="occupancy">
+        <div class="occupancy-ring" id="occupancyRing">
+            <strong id="actualOccupancy">—</strong>
+        </div>
+        <span>Current occupancy</span>
+    </div>
+</div>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats">
+
+
+<div class="card">
+
+    <div class="stat-label">
+        TOTAL SLOTS
+    </div>
+
+    <div
+        class="stat-value"
+        id="totalSlots"
+    >
+        20
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="stat-label">
+        AVAILABLE
+    </div>
+
+    <div
+        class="stat-value lime"
+        id="availableSlots"
+    >
+        20
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="stat-label">
+        VEHICLES PARKED
+    </div>
+
+    <div
+        class="stat-value"
+        id="occupiedSlots"
+    >
+        0
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="stat-label">
+        TOTAL REVENUE
+    </div>
+
+    <div
+        class="stat-value"
+        id="revenue"
+    >
+        ₹0
+    </div>
+
+</div>
+
+
+</section>
+
+
+<div class="workspace">
+<!-- ================= ENTRY / EXIT ================= -->
+
+<section class="actions">
+
+
+<!-- ENTRY -->
+
+<div class="card">
+
+    <div class="card-title">
+
+        <h3>
+            Vehicle Entry
+        </h3>
+
+        <span>
+            CHECK-IN
+        </span>
+
+    </div>
+
+
+    <label>
+        Vehicle Number
+    </label>
+
+    <input
+        id="vehicleNumber"
+        type="text"
+        placeholder="HR26AB1234"
+    >
+
+
+    <label>
+        Vehicle Type
+    </label>
+
+    <select id="vehicleType">
+
+        <option>
+            Car
+        </option>
+
+        <option>
+            Bike
+        </option>
+
+        <option>
+            SUV
+        </option>
+
+    </select>
+
+
+    <label>
+        Owner Name
+    </label>
+
+    <input
+        id="ownerName"
+        type="text"
+        placeholder="Optional"
+    >
+
+
+    <button
+        class="action-btn"
+        onclick="parkVehicle()"
+    >
+        PARK VEHICLE →
+    </button>
+
+    <section class="check-in-result" id="checkInResult" aria-live="polite" hidden>
+        <h4 id="checkInTitle"></h4>
+        <dl class="check-in-values">
+            <div><dt>Slot suitability</dt><dd id="checkInSuitability">—</dd></div>
+            <div><dt>Estimated stay</dt><dd id="checkInDuration">—</dd></div>
+            <div><dt>Estimated fee</dt><dd id="checkInFee">—</dd></div>
+        </dl>
+        <p>Final fee uses actual parking time.</p>
+    </section>
+
+</div>
+
+
+<!-- EXIT -->
+
+<div class="card">
+
+    <div class="card-title">
+
+        <h3>
+            Vehicle Exit
+        </h3>
+
+        <span>
+            CHECK-OUT
+        </span>
+
+    </div>
+
+
+    <label>
+        Vehicle Number
+    </label>
+
+    <input
+        id="exitNumber"
+        type="text"
+        placeholder="Enter vehicle number"
+    >
+
+
+    <div
+        style="
+        color:#737f86;
+        font-size:10px;
+        margin:10px 0 17px;
+        "
+    >
+
+        Parking rate:
+        <strong
+            style="color:#c8ff32"
+        >
+            ₹30 / hour
+        </strong>
+
+    </div>
+
+
+    <button
+        class="action-btn exit-btn"
+        onclick="exitVehicle()"
+    >
+        CALCULATE & EXIT →
+    </button>
+
+</div>
+
+
+</section>
+
+
+<div>
+<!-- ================= PARKING ================= -->
+
+<section class="card parking">
+
+
+<div class="parking-header">
+
+    <h3>
+        Live Parking Area
+    </h3>
+
+
+    <div class="legend">
+
+        <span>
+            <i class="dot"></i>
+            Available
+        </span>
+
+        <span>
+            <i class="dot red"></i>
+            Occupied
+        </span>
+
+    </div>
+
+</div>
+
+
+<div
+    class="slots"
+    id="parkingSlots"
+></div>
+
+
+</section>
+
+
+<!-- ================= SEARCH ================= -->
+
+<section class="card search">
+
+    <div class="card-title">
+
+        <h3>
+            Find Vehicle
+        </h3>
+
+        <span>
+            LIVE SEARCH
+        </span>
+
+    </div>
+
+
+    <div class="search-row">
+
+        <input
+            id="searchNumber"
+            type="text"
+            placeholder="Search vehicle number"
+        >
+
+        <button
+            class="search-btn"
+            onclick="searchVehicle()"
+        >
+            SEARCH
+        </button>
+
+    </div>
+
+
+    <div
+        id="searchResult"
+        class="search-result"
+    ></div>
+
+</section>
+
+
+</div>
+</div>
+
+<details class="card data-panel" id="parkingData">
+    <summary>
+        <span class="data-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Data &amp; Insights</strong>
+    </summary>
+    <div class="data-content">
+        <h3>ML estimates</h3>
+        <p>Calculated from the current parking state using models trained on simulated data.</p>
+        <dl class="ml-values">
+            <div><dt>Estimated occupancy</dt><dd id="mlOccupancy">—</dd></div>
+            <div><dt>Bike stay</dt><dd id="mlBike">—</dd></div>
+            <div><dt>Car stay</dt><dd id="mlCar">—</dd></div>
+            <div><dt>SUV stay</dt><dd id="mlSuv">—</dd></div>
+        </dl>
+        <h3>Model results</h3>
+        <p>Scores are from held-out simulated data.</p>
+        <table class="model-results" aria-label="Model results on held-out simulated data">
+            <thead>
+                <tr><th scope="col">Model</th><th scope="col">Test samples</th><th scope="col">Score</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Slot suitability</th><td>2,400</td><td id="slotAccuracy">—</td></tr>
+                <tr><th scope="row">Occupancy</th><td>2,400</td><td id="occupancyScore">—</td></tr>
+                <tr><th scope="row">Stay duration</th><td>2,000</td><td id="durationScore">—</td></tr>
+            </tbody>
+        </table>
+        <p class="ml-status" id="mlStatus" role="status"></p>
+    </div>
+</details>
+
+</main>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- TOAST -->
+<!-- ================================================= -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<!-- ================================================= -->
+<!-- RECEIPT -->
+<!-- ================================================= -->
+
+<div
+    id="receiptModal"
+    class="modal"
+>
+
+
+<div class="receipt">
+
+
+    <h3>
+        Parking Receipt
+    </h3>
+
+
+    <hr class="receipt-line">
+
+
+    <div class="receipt-row">
+
+        <span>
+            Vehicle
+        </span>
+
+        <strong id="receiptVehicle">
+            —
+        </strong>
+
+    </div>
+
+
+    <div class="receipt-row">
+
+        <span>
+            Slot
+        </span>
+
+        <strong id="receiptSlot">
+            —
+        </strong>
+
+    </div>
+
+
+    <div class="receipt-row">
+
+        <span>
+            Entry
+        </span>
+
+        <strong id="receiptEntry">
+            —
+        </strong>
+
+    </div>
+
+
+    <div class="receipt-row">
+
+        <span>
+            Exit
+        </span>
+
+        <strong id="receiptExit">
+            —
+        </strong>
+
+    </div>
+
+
+    <div class="receipt-row">
+
+        <span>
+            Duration
+        </span>
+
+        <strong id="receiptDuration">
+            —
+        </strong>
+
+    </div>
+
+
+    <hr class="receipt-line">
+
+
+    <div class="receipt-row">
+
+        <span>
+            TOTAL
+        </span>
+
+        <strong
+            class="total"
+            id="receiptFee"
+        >
+            ₹0
+        </strong>
+
+    </div>
+
+
+    <button
+        class="action-btn"
+        onclick="closeReceipt()"
+        style="margin-top:18px"
+    >
+        DONE
+    </button>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* ================================================= */
+/* SCREEN FLOW */
+/* ================================================= */
+
+
+window.addEventListener(
+    "load",
+    function(){
+
+        setTimeout(
+            function(){
+
+                document
+                    .getElementById("intro")
+                    .classList.add("hide");
+
+
+                setTimeout(
+                    function(){
+
+                        document
+                            .getElementById("intro")
+                            .style.display="none";
+
+
+                        document
+                            .getElementById("welcome")
+                            .style.display="flex";
+
+                    },
+                    800
+                );
+
+            },
+            2200
+        );
+
+    }
+);
+
+
+function startApp(){
+
+    document
+        .getElementById("welcome")
+        .style.display="none";
+
+
+    document
+        .getElementById("app")
+        .style.display="block";
+
+
+    loadParking();
+
+}
+
+
+/* ================================================= */
+/* TOAST */
+/* ================================================= */
+
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.innerHTML =
+        "<strong>✓</strong>&nbsp; " +
+        message;
+
+
+    toast.classList.add("show");
+
+
+    setTimeout(
+        function(){
+
+            toast.classList.remove("show");
+
+        },
+        3000
+    );
+
+}
+
+
+/* ================================================= */
+/* LOAD PARKING */
+/* ================================================= */
+
+
+let latestPredictionRequest = 0;
+
+function displayPrediction(id, value, suffix = "", digits = 1, prefix = "") {
+    document.getElementById(id).textContent =
+        Number.isFinite(value) ? prefix + value.toFixed(digits) + suffix : "—";
+}
+
+const parkingData = document.getElementById("parkingData");
+parkingData.addEventListener("toggle", () => {
+    if (parkingData.open) {
+        void loadPredictions();
+    }
+});
+
+async function loadPredictions() {
+    const requestId = ++latestPredictionRequest;
+    const status = document.getElementById("mlStatus");
+    const stayFields = { Bike: "mlBike", Car: "mlCar", SUV: "mlSuv" };
+    const render = (data) => {
+        displayPrediction("mlOccupancy", data?.predicted_occupancy_percent, "%");
+        for (const [type, id] of Object.entries(stayFields)) {
+            displayPrediction(id, data?.estimated_duration_hours?.[type], " h");
+        }
+        const scores = data?.model_evaluation;
+        displayPrediction("slotAccuracy", scores?.slot_accuracy * 100, "% accuracy");
+        displayPrediction("occupancyScore", scores?.occupancy_r2, "", 3, "R² ");
+        displayPrediction("durationScore", scores?.duration_r2, "", 3, "R² ");
+    };
+
+    status.textContent = "Updating estimates…";
+    try {
+        const response = await fetch("/api/prediction");
+        if (!response.ok) {
+            throw new Error("Could not load predictions");
+        }
+        const data = await response.json();
+        if (requestId === latestPredictionRequest) {
+            render(data);
+            status.textContent = "";
+        }
+    } catch (error) {
+        if (requestId === latestPredictionRequest) {
+            render(null);
+            status.textContent = "Estimates unavailable.";
+        }
+        console.error(error);
+    }
+}
+
+function showCheckIn(data) {
+    document.getElementById("checkInTitle").textContent =
+        data.vehicle + " parked in " + data.slot;
+    displayPrediction("checkInSuitability", data.ml_slot_confidence, "%");
+    displayPrediction("checkInDuration", data.estimated_duration_hours, " h");
+    document.getElementById("checkInFee").textContent =
+        Number.isFinite(data.estimated_fee) ? "₹" + data.estimated_fee : "—";
+    document.getElementById("checkInResult").hidden = false;
+}
+
+async function loadParking(){
+
+    if (parkingData.open) {
+        void loadPredictions();
+    }
+
+    try{
+
+        const response =
+            await fetch("/api/state");
+
+
+        const data = await response.json();
+        const occupancy = data.total > 0 ? (100 * data.occupied) / data.total : 0;
+        document.getElementById("actualOccupancy").textContent = occupancy.toFixed(0) + "%";
+        document.getElementById("occupancyRing").style.setProperty("--occupancy", occupancy + "%");
+
+        document
+            .getElementById("totalSlots")
+            .innerText =
+            data.total;
+
+
+        document
+            .getElementById("availableSlots")
+            .innerText =
+            data.available;
+
+
+        document
+            .getElementById("occupiedSlots")
+            .innerText =
+            data.occupied;
+
+
+        document
+            .getElementById("revenue")
+            .innerText =
+            "₹" + data.revenue;
+
+
+        const container =
+            document.getElementById(
+                "parkingSlots"
+            );
+
+
+        container.innerHTML="";
+
+
+        Object.entries(
+            data.slots
+        ).forEach(
+            function([slotName,vehicle]){
+
+
+                const slot =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                slot.className =
+                    vehicle
+                    ? "slot busy"
+                    : "slot";
+
+
+                slot.innerHTML = `
+
+                    <div class="slot-number">
+                        ${slotName}
+                    </div>
+
+                    <div class="slot-status">
+                        ${
+                            vehicle
+                            ? "OCCUPIED"
+                            : "AVAILABLE"
+                        }
+                    </div>
+
+                    <div class="vehicle-number">
+                        ${
+                            vehicle ? "" : "—"
+                        }
+                    </div>
+
+                `;
+
+
+                if (vehicle) {
+                    slot.querySelector(".vehicle-number").textContent = vehicle.vehicle;
+                }
+
+                container.appendChild(
+                    slot
+                );
+
+
+            }
+        );
+
+
+    }
+    catch(error){
+
+        console.error(
+            "Could not load parking:",
+            error
+        );
+
+    }
+
+}
+
+
+/* ================================================= */
+/* PARK VEHICLE */
+/* ================================================= */
+
+
+async function parkVehicle(){
+
+    const vehicle =
+        document
+        .getElementById(
+            "vehicleNumber"
+        )
+        .value
+        .trim()
+        .toUpperCase();
+
+
+    const type =
+        document
+        .getElementById(
+            "vehicleType"
+        )
+        .value;
+
+
+    const owner =
+        document
+        .getElementById(
+            "ownerName"
+        )
+        .value
+        .trim();
+
+
+    if(!vehicle){
+
+        showToast(
+            "Please enter vehicle number."
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/entry",
+                {
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                        "application/json"
+                    },
+
+                    body:
+                    JSON.stringify({
+
+                        vehicle:
+                            vehicle,
+
+                        type:
+                            type,
+
+                        owner:
+                            owner
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(!data.success){
+
+            showToast(
+                data.message
+            );
+
+            return;
+
+        }
+
+
+        showCheckIn(data);
+        showToast(
+            "Vehicle parked in " +
+            data.slot
+        );
+
+
+        document
+            .getElementById(
+                "vehicleNumber"
+            )
+            .value="";
+
+
+        document
+            .getElementById(
+                "ownerName"
+            )
+            .value="";
+
+
+        await loadParking();
+
+
+    }
+    catch(error){
+
+        showToast(
+            "Server connection error."
+        );
+
+        console.error(error);
+
+    }
+
+}
+
+
+/* ================================================= */
+/* EXIT VEHICLE */
+/* ================================================= */
+
+
+async function exitVehicle(){
+
+    const vehicle =
+        document
+        .getElementById(
+            "exitNumber"
+        )
+        .value
+        .trim()
+        .toUpperCase();
+
+
+    if(!vehicle){
+
+        showToast(
+            "Please enter vehicle number."
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/exit",
+                {
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                        "application/json"
+                    },
+
+                    body:
+                    JSON.stringify({
+
+                        vehicle:
+                            vehicle
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(!data.success){
+
+            showToast(
+                data.message
+            );
+
+            return;
+
+        }
+
+
+        document
+            .getElementById(
+                "receiptVehicle"
+            )
+            .innerText =
+            data.vehicle;
+
+
+        document
+            .getElementById(
+                "receiptSlot"
+            )
+            .innerText =
+            data.slot;
+
+
+        document
+            .getElementById(
+                "receiptEntry"
+            )
+            .innerText =
+            data.entry;
+
+
+        document
+            .getElementById(
+                "receiptExit"
+            )
+            .innerText =
+            data.exit;
+
+
+        document
+            .getElementById(
+                "receiptDuration"
+            )
+            .innerText =
+            data.hours +
+            " hour(s)";
+
+
+        document
+            .getElementById(
+                "receiptFee"
+            )
+            .innerText =
+            "₹" + data.fee;
+
+
+        document
+            .getElementById(
+                "receiptModal"
+            )
+            .classList.add(
+                "show"
+            );
+
+
+        document
+            .getElementById(
+                "exitNumber"
+            )
+            .value="";
+
+
+        await loadParking();
+
+
+    }
+    catch(error){
+
+        showToast(
+            "Server connection error."
+        );
+
+        console.error(error);
+
+    }
+
+}
+
+
+/* ================================================= */
+/* SEARCH VEHICLE */
+/* ================================================= */
+
+
+async function searchVehicle(){
+
+    const vehicle =
+        document
+        .getElementById(
+            "searchNumber"
+        )
+        .value
+        .trim()
+        .toUpperCase();
+
+
+    const result =
+        document.getElementById(
+            "searchResult"
+        );
+
+
+    if(!vehicle){
+
+        result.innerHTML =
+            "Enter a vehicle number.";
+
+        result.classList.add(
+            "show"
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/search?vehicle=" +
+                encodeURIComponent(
+                    vehicle
+                )
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(!data.success){
+
+            result.innerHTML = `
+
+                <span
+                    style="
+                    color:#ff6475;
+                    "
+                >
+                    ${data.message}
+                </span>
+
+            `;
+
+            result.classList.add(
+                "show"
+            );
+
+            return;
+
+        }
+
+
+        result.innerHTML = `
+
+            <div
+                style="
+                display:grid;
+                grid-template-columns:
+                repeat(3,1fr);
+                gap:15px;
+                "
+            >
+
+                <div>
+                    <small
+                        style="
+                        color:#69757c;
+                        "
+                    >
+                        VEHICLE
+                    </small>
+
+                    <br>
+
+                    <strong>
+                        ${data.vehicle}
+                    </strong>
+                </div>
+
+
+                <div>
+
+                    <small
+                        style="
+                        color:#69757c;
+                        "
+                    >
+                        SLOT
+                    </small>
+
+                    <br>
+
+                    <strong
+                        style="
+                        color:#c8ff32;
+                        "
+                    >
+                        ${data.slot}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small
+                        style="
+                        color:#69757c;
+                        "
+                    >
+                        CURRENT FEE
+                    </small>
+
+                    <br>
+
+                    <strong>
+                        ₹${data.current_fee}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        result.classList.add(
+            "show"
+        );
+
+
+    }
+    catch(error){
+
+        showToast(
+            "Server connection error."
+        );
+
+    }
+
+}
+
+
+/* ================================================= */
+/* CLOSE RECEIPT */
+/* ================================================= */
+
+
+function closeReceipt(){
+
+    document
+        .getElementById(
+            "receiptModal"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    showToast(
+        "Vehicle checkout completed."
+    );
+
+}
+
+
+/* ================================================= */
+/* INITIAL */
+/* ================================================= */
+
+
+</script>
+
+
+</body>
+
+</html>
